@@ -26,6 +26,11 @@ const SRC = path.join(ROOT, 'deploy', 'edge', 'landing');
 const OUT = path.join(ROOT, 'dist', 'landing');
 const PORTFOLIO = path.join(OUT, 'portfolio');
 
+// Сниппет Яндекс.Метрики хранится один раз и подставляется во все HTML при сборке.
+// Страницы, где он уже есть (шаблоны лендинга), повторно не трогаем.
+const METRIKA = path.join(ROOT, 'deploy', 'edge', 'metrika.html');
+const METRIKA_ID = '114791227';
+
 // Не тащим в портфолио, даже если на них ссылаются витрины.
 const EXCLUDE = new Set(['chat-engine']);
 
@@ -58,6 +63,35 @@ function rewriteTree(dir) {
     files++;
   }
   return files;
+}
+
+// Вставляет счётчик перед </head> во все HTML dist/landing.
+// Идемпотентно: если id счётчика уже есть на странице — пропускаем.
+// Переносы строк страницы сохраняются (LF или CRLF).
+function injectMetrika() {
+  const snippet = fs.readFileSync(METRIKA, 'utf8').replace(/\r?\n$/, '');
+  let injected = 0;
+  let already = 0;
+
+  for (const abs of walk(OUT)) {
+    if (path.extname(abs).toLowerCase() !== '.html') continue;
+    const text = fs.readFileSync(abs, 'utf8');
+    if (text.includes(METRIKA_ID)) { already++; continue; }
+
+    const close = /<\/head\s*>/i.exec(text);
+    if (!close) {
+      console.warn(`  метрика: нет </head> в ${path.relative(OUT, abs)}`);
+      continue;
+    }
+
+    const nl = text.includes('\r\n') ? '\r\n' : '\n';
+    const prepared = snippet.replace(/\r?\n/g, nl);
+    const at = text.lastIndexOf('\n', close.index) + 1;
+    fs.writeFileSync(abs, text.slice(0, at) + prepared + nl + text.slice(at));
+    injected++;
+  }
+
+  return { injected, already };
 }
 
 function copyProject(id) {
@@ -108,6 +142,8 @@ function main() {
   let files = 0;
   for (const id of done) files += rewriteTree(path.join(PORTFOLIO, id));
 
+  const metrika = injectMetrika();
+
   let commit = null;
   try {
     commit = execSync('git rev-parse --short HEAD', { cwd: ROOT, encoding: 'utf8' }).trim();
@@ -120,6 +156,7 @@ function main() {
   console.log(`dist/landing: ${done.size} проектов, ${(bytes / 1024 / 1024).toFixed(2)} МБ`);
   console.log(`  ${[...done].sort().join(', ')}`);
   console.log(`  переписано файлов: ${files}`);
+  console.log(`  метрика: добавлено на ${metrika.injected} страниц, уже было на ${metrika.already}`);
 }
 
 main();

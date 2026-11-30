@@ -90,6 +90,15 @@ HOST=203.0.113.10 SSH_KEY=/c/CODE/.secrets/vesha-edge.key \
 На машине уже жил `/opt/insight-telegram-bot` (пользователь `bot`) — его не
 трогаем, порты 80/443 ему не нужны.
 
+## Яндекс.Метрика
+
+Сниппет счётчика `114791227` лежит в `deploy/edge/metrika.html` и один раз
+подставляется перед `</head>` во все HTML-страницы `dist/landing` при
+`npm run build:landing` (см. `scripts/build-landing.mjs`). Шаблоны
+`landing/index.html` и `landing/404.html` уже содержат его — повторной вставки
+не происходит. Менять код счётчика нужно в `metrika.html`; публикация через
+`publish.sh` не требует дополнительных действий.
+
 ## Что дальше
 
 - Когда появится `dist/showcase` из `npm run build:profile -- showcase`,
