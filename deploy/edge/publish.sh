@@ -19,10 +19,29 @@ SSH_KEY=${SSH_KEY:-$HOME/.ssh/vesha-edge}
 
 [ -d "$SRC" ] || { echo "нет каталога: $SRC" >&2; exit 1; }
 
+# Публикация пересоздаёт каталог целиком: если в payload нет счётчика, он молча
+# пропадёт с сайта. Проверяем до любых изменений на удалённом сервере.
+COUNTER_ID=114791227
+html_count=0
+missing=0
+while IFS= read -r -d '' f; do
+  html_count=$((html_count + 1))
+  if ! grep -q "$COUNTER_ID" "$f"; then
+    echo "нет счётчика Яндекс.Метрики: $f" >&2
+    missing=1
+  fi
+done < <(find "$SRC" -type f -name '*.html' -print0)
+
+[ "$html_count" -gt 0 ] || { echo "в $SRC нет ни одного HTML" >&2; exit 1; }
+[ "$missing" -eq 0 ] || {
+  echo "публикация отменена: сначала npm run build:landing" >&2
+  exit 1
+}
+
 SSH_OPTS=(-p "$SSH_PORT" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new)
 [ -f "$SSH_KEY" ] && SSH_OPTS+=(-i "$SSH_KEY")
 
-echo "→ $SRC → $SSH_USER@$HOST:$DEST"
+echo "→ $SRC → $SSH_USER@$HOST:$DEST (HTML: $html_count, счётчик: ok)"
 
 tar -czf - -C "$SRC" . \
   | ssh "${SSH_OPTS[@]}" "$SSH_USER@$HOST" \

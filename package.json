@@ -12,6 +12,7 @@
     "catalog:check": "node scripts/build-registry.mjs --check",
     "build:shop": "node scripts/build-shop.mjs",
     "build:landing": "node scripts/build-landing.mjs",
+    "landing:check": "node --test test/landing.test.js",
     "media-bins": "node scripts/install-media-bins.js"
   },
   "keywords": [],

@@ -1,12 +1,43 @@
-<html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROC — canvas-матрица | Vesha</title>
+<meta name="description" content="Живая визуализация на canvas: матрица, цели, лучи и траектории. Нативный JavaScript без зависимостей.">
 <style>
   .roc-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 8px 0 12px; font: 14px/1.3 sans-serif; }
   .roc-controls label { display: flex; flex-direction: column; gap: 4px; }
   .roc-controls input { width: 72px; padding: 4px 6px; }
   .roc-controls button { padding: 6px 12px; cursor: pointer; }
   .roc-controls .meta { color: #666; padding-bottom: 6px; }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f1210; color: #e8ece7; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: #c9f26b; }
+  .roc-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1.25rem; border-bottom: 1px solid #232a24; position: sticky; top: 0; background: rgba(15, 18, 16, .92); backdrop-filter: blur(8px); }
+  .roc-back { color: #c9f26b; text-decoration: none; font-size: .9rem; }
+  .roc-back:hover { text-decoration: underline; }
+  .roc-brand { color: #8a958c; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+  .roc-wrap { max-width: 1240px; margin: 0 auto; padding: 1.6rem 1.25rem 3rem; }
+  .roc-wrap h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.03em; margin: 0 0 .4rem; }
+  .roc-lead { margin: 0 0 1.2rem; color: #9aa69c; max-width: 70ch; }
+  .roc-controls input, .roc-controls button { background: #161c18; color: #e8ece7; border: 1px solid #2a332c; border-radius: 6px; font: inherit; }
+  .roc-controls button:hover { border-color: #c9f26b; cursor: pointer; }
+  .roc-controls .meta { color: #8a958c; }
+  canvas { display: block; max-width: 100%; height: auto; background: #0b0e0c; border: 1px solid #232a24; border-radius: 10px; }
+  @media (max-width: 600px) { .roc-wrap { padding: 1rem .8rem 2rem; } }
 </style>
-
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="roc-top">
+  <a class="roc-back" href="/">← Назад</a>
+  <span class="roc-brand">Vesha · ROC</span>
+</header>
+<main class="roc-wrap">
+<h1>ROC — canvas-матрица</h1>
+<p class="roc-lead">Живая визуализация на canvas: матрица, цели, лучи и траектории. Нативный JavaScript без зависимостей — все параметры пересчитываются на лету.</p>
 <p class="roc-controls">
   <label>PIX <input type="number" id="param-pix" value="10" min="4" max="40" step="1"></label>
   <label>MATR_H <input type="number" id="param-matr-h" value="20" min="3" max="80" step="1"></label>
@@ -532,5 +563,6 @@ function init_picture(matr_h, matr_w)
 	}
 
 </script>
-
+</main>
+</body>
 </html>

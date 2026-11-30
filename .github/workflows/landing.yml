@@ -1,0 +1,26 @@
+name: landing
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  landing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Сборка и проверка лендинга не требуют npm ci: build-landing.mjs
+      # и test/landing.test.js используют только встроенные модули Node.
+      - name: Собрать лендинг
+        run: npm run build:landing
+
+      - name: Состав витрин и счётчик Яндекс.Метрики
+        run: npm run landing:check

@@ -31,6 +31,10 @@ const PORTFOLIO = path.join(OUT, 'portfolio');
 const METRIKA = path.join(ROOT, 'deploy', 'edge', 'metrika.html');
 const METRIKA_ID = '114791227';
 
+// Явный состав витрин: не зависел от того, нашлась ли ссылка на страницу
+// внутри другой витрины. Список = тому, что реально опубликовано на vesha.pro.
+const PORTFOLIO_MANIFEST = path.join(ROOT, 'deploy', 'edge', 'portfolio.json');
+
 // Не тащим в портфолио, даже если на них ссылаются витрины.
 const EXCLUDE = new Set(['chat-engine']);
 
@@ -121,9 +125,13 @@ function main() {
   fs.mkdirSync(OUT, { recursive: true });
   fs.cpSync(SRC, OUT, { recursive: true });
 
-  // Лендинг показывает и wip: карточка помечена «в разработке».
-  // build:profile для showcase будет исключать status=wip из публикации.
-  const queue = projects.select(projects.load(), 'showcase').map((p) => p.id);
+  // Манифест задаёт гарантированный набор; профиль showcase и ссылки внутри
+  // витрин могут добавить ещё страницы, но не убрать заявленные.
+  const declared = JSON.parse(fs.readFileSync(PORTFOLIO_MANIFEST, 'utf8')).ids;
+  const queue = [...new Set([
+    ...declared,
+    ...projects.select(projects.load(), 'showcase').map((p) => p.id),
+  ])];
   const done = new Set();
 
   while (queue.length) {

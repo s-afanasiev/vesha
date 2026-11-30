@@ -24,11 +24,12 @@
     }
     .showcases__note { font-size: 12.5px; color: #8b8578; margin: 8px 0 0; }
   </style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-experiments">
   <main class="experiments">
     <div class="experiments__nav">
-      <a class="back-link" href="/experiments/">← Эксперименты</a>
+      <a class="back-link" href="/">← Портфолио</a>
       <div class="experiments__nav-end">
         <div data-vesha-theme-switcher></div>
       </div>
@@ -63,8 +64,8 @@
       </a>
     </div>
 
-    <div id="patterns-group" hidden>
-    <h2 class="showcases__group-title">Паттерны — общий набор для любой витрины <span class="showcases__admin-badge">admin</span></h2>
+    <div id="patterns-group">
+    <h2 class="showcases__group-title">Паттерны — общий набор для любой витрины </h2>
     <div class="tiles" aria-live="polite">
       <a class="tile" href="/experiments/ui-convert/" data-status="wip">
         <h2 class="tile__title">Конверсия</h2>
@@ -91,7 +92,7 @@
   <script>
     // Раздел «Паттерны» — служебная часть плитки (part patterns, visibility admin):
     // сервер отдаёт её только админу, для остальных раздел остаётся скрытым.
-    fetch('/api/experiments')
+    Promise.reject(new Error('static'))
       .then((r) => r.json())
       .then((d) => {
         const hub = (d.tiles || []).find((t) => t.id === 'showcases');

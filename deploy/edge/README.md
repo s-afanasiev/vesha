@@ -96,8 +96,25 @@ HOST=203.0.113.10 SSH_KEY=/c/CODE/.secrets/vesha-edge.key \
 подставляется перед `</head>` во все HTML-страницы `dist/landing` при
 `npm run build:landing` (см. `scripts/build-landing.mjs`). Шаблоны
 `landing/index.html` и `landing/404.html` уже содержат его — повторной вставки
-не происходит. Менять код счётчика нужно в `metrika.html`; публикация через
-`publish.sh` не требует дополнительных действий.
+не происходит. Менять код счётчика нужно в `metrika.html`.
+
+Страховки от потери счётчика:
+
+- `npm run landing:check` и CI (`.github/workflows/landing.yml`) проверяют,
+  что на каждой HTML-странице `dist/landing` ровно один блок счётчика;
+- `publish.sh` перед отправкой проверяет счётчик во всех HTML и **отменяет**
+  публикацию, если его нет (публикация пересоздаёт каталог целиком).
+
+## Состав витрин
+
+`deploy/edge/portfolio.json` — явный список витрин, опубликованных на
+`vesha.pro`. `build-landing.mjs` берёт его за основу, поэтому состав не
+зависит от того, осталась ли на какой-то странице ссылка на витрину.
+Список должен совпадать с `portfolio` в `build.json` на сервере — это
+проверяет `npm run landing:check`.
+
+Источники витрин лежат в `public/experiments/<id>/`; при сборке ссылки
+`/experiments/<id>/` переписываются в `/portfolio/<id>/`.
 
 ## Что дальше
 

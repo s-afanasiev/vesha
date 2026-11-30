@@ -206,7 +206,7 @@
       rafId = null;
       if (!visible || document.hidden) return;
       if (!dragging) wheel.rotate.z += 0.007;
-      scene.updateRenderCanvas();
+      scene.updateRenderGraph();
       rafId = requestAnimationFrame(tick);
     }
 

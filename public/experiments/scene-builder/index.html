@@ -17,10 +17,11 @@
     window.addEventListener('error', (e) => window.__errLog.push(String(e.message) + ' @ ' + e.lineno));
     window.addEventListener('unhandledrejection', (e) => window.__errLog.push('rejection: ' + String(e.reason)));
   </script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="sb-body">
   <aside class="sb-panel">
-    <a class="sb-back" href="/experiments/">← Эксперименты</a>
+    <a class="sb-back" href="/">← Портфолио</a>
     <h1>Конструктор <em>сцены</em></h1>
 
     <div class="sb-tools" id="sb-tools" role="toolbar" aria-label="Элементы">
